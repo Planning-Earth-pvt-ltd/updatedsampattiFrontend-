@@ -1,0 +1,31 @@
+.image-container {
+    position: relative;
+    display: inline-block;
+}
+
+.framed-image {
+    display: block;
+    border-radius: 12px;
+    /* match rounding */
+    position: relative;
+    z-index: 1;
+}
+
+
+/* border behind image */
+
+.image-container::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    /* expand border 1px larger */
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    border: 2px solid #00ff66;
+    /* green border */
+    border-radius: 14px;
+    /* match radius +1px */
+    z-index: 0;
+    /* behind image */
+}
